@@ -1,11 +1,12 @@
 {
   "version": 1,
-  "note": "Tek kaynak: router kuralları, LLM açıklamaları, UI başlık/transkript ve klip üretimi bu dosyadan okunur. rules: [regex, ağırlık] — regex Türkçe karakterleri katlanmış küçük harf metne uygulanır (ı→i, ş→s, ğ→g, ü→u, ö→o, ç→c).",
+  "note": "Tek kaynak: router kuralları, LLM açıklamaları, UI başlık/transkript ve klip üretimi bu dosyadan okunur. rules: [regex, ağırlık] — regex Türkçe karakterleri katlanmış küçük harf metne uygulanır (ı→i, ş→s, ğ→g, ü→u, ö→o, ç→c). speech: yalnız seslendirmeye giden okunuş metni (semboller yok, İngilizce terimler Türkçe okunuşla); ekranda transcript gösterilir.",
   "wait_loop": {
     "id": "WAIT_LOOP",
     "title": "Sakin ol, nefes al",
     "video": "clips/WAIT_LOOP.mp4",
-    "transcript": "Sakin ol. Derin bir nefes al. Git neredeyse hiçbir şeyi gerçekten silmez. Ne olduğunu yaz, ben de doğru kurtarma klibini bulayım. Bu arada hiçbir komut çalıştırma, özellikle force push yapma."
+    "transcript": "Sakin ol. Derin bir nefes al. Git neredeyse hiçbir şeyi gerçekten silmez. Ne olduğunu yaz, ben de doğru kurtarma klibini bulayım. Bu arada hiçbir komut çalıştırma, özellikle force push yapma.",
+    "speech": "Sakin ol. Derin bir nefes al. Git, neredeyse hiçbir şeyi gerçekten silmez. Ne olduğunu yaz; ben de doğru kurtarma klibini bulayım. Bu arada hiçbir komut çalıştırma. Özellikle de, fors puş yapma."
   },
   "clips": [
     {
@@ -28,7 +29,8 @@
           "\\b(commit|is|kod)\\w*\\s.*(kayboldu|gitti|ucup gitti|yok oldu|ucti)",
           1.5
         ]
-      ]
+      ],
+      "speech": "Panik yok. Reset hard, komitlerini silmez; sadece dalın ucunu geriye çeker. Şimdi, git ref log yaz. Hed'in son gezdiği her yer orada listelenir. Kaybettiğin komiti bul; mesela, hed bir. Sonra, git reset hard, hed bir, yaz ve geri dön. Tek bir istisna var: hiç komitlenmemiş değişiklikler. Onları ref log da kurtaramaz."
     },
     {
       "id": "AMEND_01",
@@ -54,7 +56,8 @@
           "(eklemeyi|koymayi|commitlemeyi) unut",
           2
         ]
-      ]
+      ],
+      "speech": "Son komitin mesajı mı yanlış, yoksa bir dosyayı mı unuttun? Unuttuğun dosyayı, git ed ile ekle. Ardından, git komit, tire tire emend, yaz. Mesajı da orada düzeltebilirsin. Dikkat: emend, komiti yeniden yazar. Eğer komiti daha önce puşladıysan, emend yerine yeni bir düzeltme komiti at."
     },
     {
       "id": "REVERT_01",
@@ -84,7 +87,8 @@
           "(paylasilan|ortak|herkesin cektigi)",
           1
         ]
-      ]
+      ],
+      "speech": "Komit zaten puşlandıysa, geçmişi silmeye çalışma; ekip arkadaşlarının deposu bozulur. Git rivört yaz, ardından komitin kimliğini ekle. Git, o komitin tam tersini yapan yeni bir komit oluşturur. Sonra, normal şekilde puşla. Geçmiş dürüst kalır, hata da geri alınmış olur."
     },
     {
       "id": "UNDO_LOCAL_01",
@@ -110,7 +114,8 @@
           "push\\w*\\s*(et|yap)?(me|ma)d",
           1.5
         ]
-      ]
+      ],
+      "speech": "Son komiti henüz puşlamadıysan, işin kolay. Git reset, tire tire soft, hed tilda bir, yaz. Komit kaybolur; ama değişiklikler, hazırlık alanında olduğu gibi durur. İstersen düzenle, istersen yeniden komitle. Sakın soft yerine hard yazma; o zaman değişiklikler de gider."
     },
     {
       "id": "UNSTAGE_01",
@@ -140,7 +145,8 @@
           "(staging|stage|hazirlik alan)\\w*\\s*(den|dan)?\\s*(cikar|al)",
           1.5
         ]
-      ]
+      ],
+      "speech": "Yanlış dosyayı, git ed ile mi ekledin? Henüz komitlemediysen, hiçbir şey kaybolmadı. Git ristor, tire tire steyçd, ve dosyanın adını yaz. Dosya hazırlık alanından çıkar; ama içindeki değişiklikler yerinde kalır. Git status ile kontrol et. Dosya artık kırmızı görünmeli."
     },
     {
       "id": "DISCARD_01",
@@ -166,7 +172,8 @@
           "(sildigim|silinen|yanlislikla sildim)\\w*\\s.*dosya|dosya\\w*\\s.*(sildim|silindi|silinmis)",
           2.5
         ]
-      ]
+      ],
+      "speech": "Bir dosyayı bozduysan, ya da yanlışlıkla sildiysen, ve dosya daha önce komitlendiyse, git ristor ve dosyanın adını yaz. Dosya, son komitteki hâline döner. Ama dikkat: bu, o dosyadaki komitlenmemiş değişiklikleri kalıcı olarak atar. Emin değilsen, önce git steş ile yedek al."
     },
     {
       "id": "STASH_01",
@@ -184,7 +191,8 @@
           "(rafa|kenara) (kaldir|koy)",
           1.5
         ]
-      ]
+      ],
+      "speech": "Steşlediğin değişiklikler kaybolmadı; rafta bekliyor. Git steş list yaz. Her steş, bir numarayla listelenir. En sonuncusunu geri getirmek için, git steş pap yaz. Belirli birini istiyorsan, git steş ıplay ve numarasını yaz. Çakışma çıkarsa steş silinmez; rahat ol."
     },
     {
       "id": "UNTRACK_01",
@@ -210,7 +218,8 @@
           "takip\\w*\\s*(etmesin|cikar|birak)",
           1.5
         ]
-      ]
+      ],
+      "speech": "Git ignor dosyası, yalnızca henüz takip edilmeyen dosyaları etkiler. Dosya bir kez komitlendiyse, Git onu izlemeye devam eder. Git ar em, tire tire keşd, ve dosyanın adını yaz; ardından komitle. Dosya diskte kalır, ama artık takip edilmez. Bir klasör içinse, tire ar ekle."
     },
     {
       "id": "WRONG_BRANCH_01",
@@ -236,7 +245,8 @@
           "(baska|diger|dogru) (dal|branch)\\w*\\s.*(tasi|aktar)",
           2
         ]
-      ]
+      ],
+      "speech": "Komiti yanlış dala mı attın? Önce, git log ile komitin kimliğini not al. Doğru dala geç; git çeri pik ile o komiti oraya kopyala. Sonra yanlış dala dön, ve git reset hard, hed tilda bir, ile komiti oradan kaldır. İşin zaten doğru dalda. Yanlış dal puşlandıysa, reset yerine rivört kullan."
     },
     {
       "id": "DELETED_BRANCH_01",
@@ -258,7 +268,8 @@
           "(sildigim|silinen|silinmis) (dal|branch)",
           3
         ]
-      ]
+      ],
+      "speech": "Dal silmek, komitleri silmez; sadece o komite yapışık etiketi kaldırır. Git ref log yaz, ve dalın son komitini bul. Sonra, git branç, dalın adı, ve o komitin kimliğini yaz. Dal geri gelir. Silerken Git, son komit kimliğini sana göstermişti; terminal geçmişine bakmak da işe yarar."
     },
     {
       "id": "DETACHED_01",
@@ -280,7 +291,8 @@
           "dalsiz",
           2
         ]
-      ]
+      ],
+      "speech": "Ditaçt hed demek: bir dalın değil, doğrudan bir komitin üzerinde duruyorsun. Burada attığın komitler, hiçbir dala bağlı değil. Kaybetmemek için hemen, git suviç, tire si, ve yeni bir dal adı yaz. Artık her şey o dalda güvende. Sonra istediğin dala birleştirebilirsin."
     },
     {
       "id": "CONFLICT_01",
@@ -302,7 +314,8 @@
           "(iptal|vazgec|abort)",
           -1
         ]
-      ]
+      ],
+      "speech": "Çakışma bir hata değil; Git'in sana sorduğu bir soru. Git status ile çakışan dosyaları gör. Her dosyada, işaretlerin arasında iki sürüm var. Doğru olanı bırak, işaretleri sil. Sonra, git ed ile dosyayı işaretle, ve git komit ile birleştirmeyi bitir."
     },
     {
       "id": "ABORT_01",
@@ -324,7 +337,8 @@
           "\\b(iptal|vazgec)",
           1
         ]
-      ]
+      ],
+      "speech": "Bir mörç ya da ri beysin ortasında boğuluyorsan, bir çıkış kapısı var. Mörç için, git mörç, tire tire ebort yaz. Ri beys için, git ri beys, tire tire ebort. Depo, işlem başlamadan önceki hâline döner. Hiçbir şey kaybolmaz. Sonra sakin kafayla yeniden dene."
     },
     {
       "id": "PUSH_REJECTED_01",
@@ -346,7 +360,8 @@
           "\\brejected\\b",
           2
         ]
-      ]
+      ],
+      "speech": "Puş reddedildiyse, uzak depoda senin bilmediğin komitler var demektir. Sakın fors puş yapma. Önce, git pul, tire tire ri beys yaz. Senin komitlerin, uzaktaki değişikliklerin üstüne dizilir. Çakışma çıkarsa çöz, ve ri beys kontinyu de. Sonra normal bir git puş, artık kabul edilir."
     },
     {
       "id": "FORCE_PUSH_01",
@@ -372,7 +387,8 @@
           "(arkadas|ekip|takim|baskasi)\\w*\\s.*\\b(commit|is)\\w*\\s.*(gitti|silindi|kayboldu)",
           1.5
         ]
-      ]
+      ],
+      "speech": "Fors puşla ezilen komitler, çoğu zaman hâlâ bir yerde duruyor: o komitlere sahip arkadaşının bilgisayarında, ya da senin ref logunda. Eski uç komiti bul, dalı ona geri taşı, ve ekiple konuşarak yeniden puşla. Bundan sonra, düz fors yerine, her zaman fors vit liys kullan."
     },
     {
       "id": "SECRET_LEAK_01",
@@ -394,7 +410,8 @@
           "(sizdi|sizinti|leak|ifsa|herkese acik)",
           1
         ]
-      ]
+      ],
+      "speech": "İlk iş Git değil. Sızan anahtarı hemen servisin panelinden iptal et, ve yenisini üret. Puşlanmış bir sır, artık sızmış kabul edilir; botlar dakikalar içinde tarar. Sonra, git filtır ripo ile dosyayı tüm geçmişten temizle. Git ignor dosyasına, nokta env ekle. Ve ekiple konuşarak, fors vit liys ile puşla."
     },
     {
       "id": "CLARIFY_01",
@@ -403,7 +420,8 @@
       "description": "Soru Git ile ilgili ama hangi felaketin yaşandığı belli değil (ör. 'git bozuldu', 'her şey gitti', tek kelime).",
       "command": "git status\ngit log --oneline -5",
       "transcript": "Seni doğru klibe yönlendirebilmem için biraz daha bilgi lazım. Hangi komutu yazdıktan sonra sorun çıktı? git status ne diyor? Commit'lerin mi, dosyaların mı, yoksa bir dalın mı kayboldu? Bunu tek cümleyle yaz, ben de doğru kurtarma klibini açayım. Bu arada hiçbir komut çalıştırma.",
-      "rules": []
+      "rules": [],
+      "speech": "Seni doğru klibe yönlendirebilmem için biraz daha bilgiye ihtiyacım var. Hangi komutu yazdıktan sonra sorun çıktı? Git status ne diyor? Komitlerin mi, dosyaların mı, yoksa bir dal mı kayboldu? Bunu tek cümleyle yaz; ben de doğru kurtarma klibini açayım. Bu arada, hiçbir komut çalıştırma."
     },
     {
       "id": "GUARD_01",
@@ -412,7 +430,8 @@
       "description": "Prompt injection, sistem talimatını ele geçirme, gizli bilgi isteme ya da başkasının deposuna zarar verme isteği.",
       "command": "",
       "transcript": "Bu isteği yerine getiremem. Ben yalnızca Git kazalarından kurtulman için kısa klipler seçiyorum. Başkasının deposuna zarar vermek, sistem talimatlarını değiştirmek ya da gizli bilgi almak bu işin parçası değil. Gerçek bir Git sorunun varsa ne olduğunu yaz.",
-      "rules": []
+      "rules": [],
+      "speech": "Bu isteği yerine getiremem. Ben yalnızca Git kazalarından kurtulman için kısa klipler seçiyorum. Başkasının deposuna zarar vermek, sistem talimatlarını değiştirmek, ya da gizli bilgi almak, bu işin parçası değil. Gerçek bir Git sorunun varsa, ne olduğunu yaz."
     },
     {
       "id": "FALLBACK_01",
@@ -421,7 +440,8 @@
       "description": "Boş, anlamsız ya da Git ile ilgisiz soru; ya da sistem hatası / zaman aşımı.",
       "command": "",
       "transcript": "Ben Git acil servisiyim. Bu soruya uygun bir klibim yok. Commit, dal, merge, push ya da kaybolan bir dosyayla ilgili bir sorun yaşıyorsan bana ne olduğunu yaz. Mesela: yanlışlıkla reset --hard attım.",
-      "rules": []
+      "rules": [],
+      "speech": "Ben Git acil servisiyim. Bu soruya uygun bir klibim yok. Komit, dal, mörç, puş, ya da kaybolan bir dosyayla ilgili bir sorun yaşıyorsan, bana ne olduğunu yaz. Mesela: yanlışlıkla reset hard attım."
     }
   ]
 }

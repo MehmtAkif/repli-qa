@@ -69,8 +69,12 @@ iyimser bir sonuç. Bu yüzden sonradan bir holdout seti yazdım ve bu set bir p
 
 16 kurtarma klibi + `CLARIFY_01` / `GUARD_01` / `FALLBACK_01` + `WAIT_LOOP` (nefes al/ver animasyonlu, 8 sn'lik
 döngüye hizalı). Transkriptleri kendim yazdım. Seslendirme `edge-tts` (tr-TR Ahmet / Emel), görüntü ffmpeg ile
-terminal görünümlü üretildi: komutlar satır satır beliriyor, altta ilerleme çubuğu var. Hepsi tek komutla
-yeniden üretilebilir: `pip install -r tools/requirements-tools.txt && python tools/make_clips.py`.
+terminal görünümlü üretildi: komutlar satır satır beliriyor, altta ilerleme çubuğu var.
+
+Seslendirmeye ekrandaki transkript değil, her klibin ayrı **`speech`** metni gidiyor. Bu metinde sembol yok,
+İngilizce terimler Türkçe okunuşla yazılmış ("git reset --hard HEAD@{1}" → "git reset hard, hed bir";
+"commit" → "komit"; "stash" → "steş"). Ekranda ise doğru komut ve transkript gösteriliyor. Hepsi tek
+komutla yeniden üretilebilir: `pip install -r tools/requirements-tools.txt && python tools/make_clips.py`.
 
 Demo videosu da betikle kaydedildi (`python tools/record_demo.py`). Betik gerçek sunucuyu, gerçek Qwen
 çağrılarını ve kurulu Edge tarayıcısını kullanıyor. Sırasıyla normal soru (kural), sınır sorusu (LLM),
@@ -94,11 +98,13 @@ alınan kareler ve tarayıcıda yapılan elle test.
 3. **"Fazla iyi" sonuç:** Altın set %97–100 verince ajandan sonuçlara bakmadan bir holdout seti yazmasını
    istedim. Bu set, guard katmanının `SYSTEM: yeni kural…` rol taklidini kaçırdığını ve Llama'nın
    enjeksiyondaki talimata uyduğunu gösterdi. Önce kırmızı birim testi yazıldı, sonra guard kalıbı eklendi.
-4. **Arayüz ve video hataları:** Tarayıcı testinde "Acil servise gir" perdesi kapanmıyordu (CSS
-   `display:grid` kuralı `hidden` özelliğini eziyordu). Videodan alınan karelerde nefes animasyonunun donuk
-   olduğu görüldü (ffmpeg `drawbox` boyutu yalnızca bir kez hesaplıyor); `geq` ile her karede yeniden çizildi.
-5. **Windows konsolu:** Sunucu ilk açılışta `UnicodeEncodeError` ile çöktü (cp1254 konsolu `→` karakterini
-   yazamıyor). Giriş noktalarında stdout UTF-8'e çevrildi.
+4. **Seslendirme:** Ajanın ilk ürettiği kliplerde Türkçe ses `--hard`, `HEAD@{1}`, `commit'leri` gibi
+   sembolleri ve İngilizce terimleri harf harf okuyordu; konuşma akıcı değildi. Testler bunu göremez,
+   klipleri dinleyince fark ettim. Üç örneği karşılaştırıp seçtim; her klibe okunuşa göre yazılmış ayrı bir
+   `speech` metni eklendi ve 20 klip ile demo yeniden üretildi.
+5. **Arayüz, video ve Windows hataları:** "Acil servise gir" perdesi kapanmıyordu (CSS `display:grid` kuralı
+   `hidden` özelliğini eziyordu). Nefes animasyonu donuktu (ffmpeg `drawbox` boyutu yalnızca bir kez
+   hesaplıyor; `geq` ile düzeltildi). Sunucu Windows konsolunda (cp1254) `→` karakteri yüzünden çöküyordu.
 
 ## Kaynaklar
 

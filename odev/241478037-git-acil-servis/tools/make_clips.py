@@ -47,7 +47,8 @@ def text_filter(file: str, font: str, size: int, color: str, x: str, y: str, ena
 
 def render_clip(clip: dict, tmp: Path) -> None:
     audio = tmp / f"{clip['id']}.mp3"
-    dur = tts(clip["transcript"], VOICE, audio) + 0.8
+    # speech: okunuşa göre yazılmış metin (semboller ve İngilizce terimler Türkçe sesi bozuyordu)
+    dur = tts(clip.get("speech", clip["transcript"]), VOICE, audio, rate="-6%") + 0.8
     lines = [ln for ln in clip.get("command", "").splitlines() if ln.strip()]
     f = [
         "drawbox=x=0:y=0:w=iw:h=56:color=0x161b22:t=fill",
@@ -75,7 +76,7 @@ def render_clip(clip: dict, tmp: Path) -> None:
 
 def render_wait_loop(loop: dict, tmp: Path) -> None:
     audio = tmp / "loop.mp3"
-    speech = tts(loop["transcript"], LOOP_VOICE, audio, rate="-10%")
+    speech = tts(loop.get("speech", loop["transcript"]), LOOP_VOICE, audio, rate="-10%")
     dur = math.ceil((speech + 2.0) / 8) * 8  # 8 sn'nin katı: döngü başa sararken daire zıplamaz
     # 8 sn'lik nefes döngüsü: 0–4 sn daire büyür (nefes al), 4–8 sn küçülür (nefes ver).
     # drawbox boyutu yalnız bir kez hesaplar; geq her karede T ile yeniden çizer.
