@@ -7,7 +7,8 @@ YZM301 · Ödev 8 (repli-qa) · **Yol B** (kendi ürettiğim 20 klip + bekleme d
 
 | | |
 |---|---|
-| Demo videosu (72 sn, sesli) | [demo/demo.mp4](demo/demo.mp4) |
+| Demo videosu (YouTube, 73 sn, sesli) | https://youtu.be/8hxNbQ9DmMc |
+| Demo videosu (72 sn, sesli, depodaki kopya) | [demo/demo.mp4](demo/demo.mp4) |
 | Sözleşme ve kabul eşikleri | [SPEC.md](SPEC.md) |
 | Ölçülen sonuçlar | [eval_report.md](eval_report.md) |
 
